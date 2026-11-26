@@ -1,0 +1,11 @@
+target/
+.m2repo/
+.test/
+*.log
+
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.class

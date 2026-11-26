@@ -1,0 +1,105 @@
+# ============================================================
+#  Ran的枪械 (RanGuns)
+#  支持 Paper / Folia 1.21.11+
+# ============================================================
+
+# 配置版本：用于升级旧配置，勿随意修改
+config-version: 18
+
+pistol:
+  # 弹夹容量，同时也是枪械耐久上限（1 点耐久 = 1 发子弹）
+  magazine-size: 8
+  # 单发伤害（1.0 = 半颗心，6.0 = 3 颗心）
+  damage: 6.0
+  # 有效射程（格）
+  range: 16.0
+  # 两发之间的最小间隔（毫秒）
+  fire-cooldown-ms: 250
+  # 换弹所需时间（毫秒）
+  reload-time-ms: 1500
+
+smg:
+  # 冲锋枪：狼铠图标，40 发弹夹
+  magazine-size: 40
+  damage: 7.0
+  range: 16.0
+  # 射速：800 发/分钟（约 13.3 发/秒）；按住左键持续开火
+  fire-rate-rpm: 800
+  reload-time-ms: 2000
+  recipe:
+    iron-ingots: 22
+    oak-planks: 4
+    glowstone-dust: 2
+    redstone: 3
+    lapis-lazuli: 2
+
+rifle:
+  # 步枪：胡萝卜钓竿图标，30 发弹夹，全自动
+  magazine-size: 30
+  damage: 10.0
+  range: 28.0
+  # 射速：600 发/分钟
+  fire-rate-rpm: 600
+  reload-time-ms: 2500
+  recipe:
+    iron-blocks: 2
+    iron-ingots: 13
+    oak-logs: 3
+    lapis-lazuli: 3
+    redstone: 4
+
+sniper:
+  # 狙击枪：钓鱼竿图标，5 发弹夹，潜行开镜
+  magazine-size: 5
+  damage: 24.0
+  range: 64.0
+  # 栓动射击间隔
+  fire-cooldown-ms: 1200
+  reload-time-ms: 3000
+  recipe:
+    iron-ingots: 40
+    oak-planks: 10
+    spyglass: 1
+    redstone: 3
+    gold-ingots: 2
+    diamond: 1
+
+shotgun:
+  # 霰弹枪：石锄图标，7 发弹夹，一次 8 弹丸散布
+  magazine-size: 7
+  damage: 4.0
+  range: 10.0
+  pellets: 8
+  # 散布半径（方向向量偏移，约 0.12 ≈ 7°）
+  spread: 0.12
+  fire-cooldown-ms: 1000
+  # 逐颗装填，每颗耗时（毫秒）；自动装到满
+  shell-load-time-ms: 700
+  recipe:
+    iron-ingots: 20
+    oak-logs: 6
+    blaze-rod: 1
+    gold-block: 1
+
+bullet:
+  # 一份“铜锭 + 火药”在合成台里产出的子弹数量
+  output: 30
+  recipe:
+    # 子弹配方：20 个铜锭 + 20 个火药 → 30 发子弹
+    copper-ingots: 20
+    gunpowder: 20
+
+recipe:
+  # 手枪配方所需材料
+  iron-ingots: 16
+  glowstone-dust: 2
+  redstone: 3
+
+station:
+  # 合成台上方悬浮字的标题
+  hologram-title: "枪械合成台"
+  # 是否阻止爆炸、活塞、火焰破坏合成台
+  protect: true
+
+messages:
+  prefix: "§8[§6Ran的枪械§8] §r"

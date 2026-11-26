@@ -1,0 +1,22 @@
+name: RanGuns
+version: '${project.version}'
+main: com.says.modernwarfare.ModernWarfarePlugin
+api-version: '1.21'
+folia-supported: true
+description: Ran的枪械插件 - 手枪/冲锋枪/步枪/狙击枪/霰弹枪/子弹合成台、悬浮字与自动拾取
+authors: [says]
+
+commands:
+  mw:
+    description: Ran的枪械插件主命令
+    usage: /mw help
+    aliases: [ran, ranguns, modernwarfare, warfare]
+    permission: modernwarfare.admin
+
+permissions:
+  modernwarfare.admin:
+    description: 使用 /mw 管理命令
+    default: op
+  modernwarfare.give:
+    description: 使用 /mw give 获取枪械与子弹
+    default: op
