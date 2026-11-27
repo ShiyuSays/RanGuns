@@ -7,7 +7,7 @@
 - 插件入口名：`RanGuns`（游戏内显示为「Ran的枪械」）
 - 工作台：**原版功能正常**；只有顶面放着橡木压力板的工作台才是枪械合成台
 - 合成结果：**点击合成后自动放进背包**，不再悬浮等待拾取
-- 当前版本：`1.15.1`
+- 当前版本：`1.16.0`
 
 ---
 
@@ -101,6 +101,7 @@
 | 开火 | 左键 |
 | 换弹 | 右键，耗时 **1.5 秒** |
 | 伤害 | 默认 6.0（3 颗心） |
+| 护甲穿透 | **40%** |
 | 射程 | 默认 **16 格** |
 
 ### 冲锋枪
@@ -115,6 +116,7 @@
 | 开火 | **右键连射；潜行时左键连发** |
 | 换弹 | **潜行 + 右键**，耗时 **2 秒** |
 | 伤害 | **7.0**（3.5 颗心） |
+| 护甲穿透 | **40%** |
 | 射程 | 默认 16 格 |
 | 射速 | **800 发/分钟（约 13.3 发/秒）**，间隔约 75 毫秒 |
 | 弹夹续航 | 40 发约 3 秒打空 |
@@ -145,6 +147,7 @@
 | 开火 | **右键连射；潜行时左键连发** |
 | 换弹 | **潜行 + 右键**，耗时 **2.5 秒** |
 | 伤害 | **10.0**（5 颗心） |
+| 护甲穿透 | **50%** |
 | 射程 | **28 格** |
 | 射速 | **600 发/分钟（约 10 发/秒）** |
 | 弹夹续航 | 30 发约 3 秒打空 |
@@ -162,6 +165,7 @@
 | 射击间隔 | 默认 1.2 秒 |
 | 换弹 | **潜行 + 右键**，耗时 **3 秒** |
 | 伤害 | **24.0**（12 颗心） |
+| 护甲穿透 | **80%** |
 | 射程 | **64 格** |
 | 开镜 | **右键长按**打开真实望远镜视角，**松开右键开火并关镜** |
 | 开火音效 | 弩发射箭（`ITEM_CROSSBOW_SHOOT`） |
@@ -180,11 +184,24 @@
 | 开火 | 左键 |
 | 弹丸 | 一次射出 **8 个弹丸**，散布射击 |
 | 单丸伤害 | **4.0**（2 颗心） |
+| 护甲穿透 | **每颗弹丸 30%** |
 | 射程 | **10 格**（每个弹丸） |
 | 射击间隔 | 默认 1 秒 |
 | 换弹 | **每颗 0.7 秒自动装填到满**；开火或切换物品立即中断 |
 
 8 个弹丸分别做射线判定；近距离命中同一目标时每颗都会单独结算伤害，最高 32 点。
+
+### 护甲穿透
+
+每发子弹/每颗霰弹丸独立判定。触发穿透时无视护甲点数和保护附魔，实际扣血等于枪械基础伤害。
+
+| 枪械 | 穿透概率 |
+| --- | --- |
+| 手枪 | 40% |
+| 冲锋枪 | 40% |
+| 步枪 | 50% |
+| 狙击枪 | 80% |
+| 霰弹枪 | 每颗弹丸 30% |
 
 ### 子弹
 
@@ -201,7 +218,7 @@
 ## 安装
 
 1. 服务端使用 **Paper / Folia 1.21.11+**，Java 21+。
-2. 把 `RanGuns-1.15.1.jar` 放进 `plugins/`。
+2. 把 `RanGuns-1.16.0.jar` 放进 `plugins/`。
 3. 启动服务器，生成 `plugins/ModernWarfare/config.yml`。
 4. 无前置插件。
 
@@ -235,7 +252,7 @@ Folia 会在 `plugin.yml` 中识别 `folia-supported: true`，插件内部不使
 `plugins/ModernWarfare/config.yml`：
 
 ```yaml
-config-version: 18
+config-version: 19
 
 pistol:
   magazine-size: 8
@@ -322,29 +339,34 @@ messages:
 | `pistol.magazine-size` | `8` | 手枪弹夹/耐久上限 |
 | `pistol.damage` | `6.0` | 手枪单发伤害 |
 | `pistol.range` | `16.0` | 手枪射程（格） |
+| `pistol.armor-penetration-chance` | `0.4` | 手枪护甲穿透概率 |
 | `pistol.fire-cooldown-ms` | `250` | 手枪射击间隔 |
 | `pistol.reload-time-ms` | `1500` | 手枪换弹耗时 |
 | `smg.magazine-size` | `40` | 冲锋枪弹夹/耐久上限 |
 | `smg.damage` | `7.0` | 冲锋枪单发伤害 |
 | `smg.range` | `16.0` | 冲锋枪射程（格） |
+| `smg.armor-penetration-chance` | `0.4` | 冲锋枪护甲穿透概率 |
 | `smg.fire-rate-rpm` | `800` | 冲锋枪射速（发/分钟，约 13.3 发/秒） |
 | `smg.reload-time-ms` | `2000` | 冲锋枪换弹耗时 |
 | `smg.recipe.*` | 见上 | 冲锋枪配方 |
 | `rifle.magazine-size` | `30` | 步枪弹夹/耐久上限 |
 | `rifle.damage` | `10.0` | 步枪单发伤害 |
 | `rifle.range` | `28.0` | 步枪射程（格） |
+| `rifle.armor-penetration-chance` | `0.5` | 步枪护甲穿透概率 |
 | `rifle.fire-rate-rpm` | `600` | 步枪射速（发/分钟，约 10 发/秒） |
 | `rifle.reload-time-ms` | `2500` | 步枪换弹耗时 |
 | `rifle.recipe.*` | 见上 | 步枪配方 |
 | `sniper.magazine-size` | `5` | 狙击枪弹夹/耐久上限 |
 | `sniper.damage` | `24.0` | 狙击枪单发伤害 |
 | `sniper.range` | `64.0` | 狙击枪射程（格） |
+| `sniper.armor-penetration-chance` | `0.8` | 狙击枪护甲穿透概率 |
 | `sniper.fire-cooldown-ms` | `1200` | 狙击枪射击间隔 |
 | `sniper.reload-time-ms` | `3000` | 狙击枪换弹耗时 |
 | `sniper.recipe.*` | 见上 | 狙击枪配方 |
 | `shotgun.magazine-size` | `7` | 霰弹枪弹夹/耐久上限 |
 | `shotgun.damage` | `4.0` | 单颗弹丸伤害 |
 | `shotgun.range` | `10.0` | 每颗弹丸射程（格） |
+| `shotgun.armor-penetration-chance` | `0.3` | 每颗弹丸护甲穿透概率 |
 | `shotgun.pellets` | `8` | 每次射击弹丸数 |
 | `shotgun.spread` | `0.12` | 散布半径 |
 | `shotgun.fire-cooldown-ms` | `1000` | 霰弹枪射击间隔 |
@@ -359,7 +381,7 @@ messages:
 
 修改后执行 `/mw reload`。
 
-旧配置会自动升级到 `config-version: 18`：
+旧配置会自动升级到 `config-version: 19`：
 
 - 旧默认射程 `40.0` → `16.0`；
 - 旧的 `reload-cooldown-ms` 不再读取，改用 `reload-time-ms`；
@@ -373,6 +395,7 @@ messages:
 - 旧默认步枪伤害 `8.0` 升级为 `10.0`；
 - 旧步枪换弹 `2800ms` 升级为 `2500ms`。
 - 自动补上 `shotgun.shell-load-time-ms: 700`，旧默认 600/800 会升级为 700。
+- 自动补上五把枪的 `armor-penetration-chance` 默认值。
 
 ---
 
@@ -424,7 +447,7 @@ build.cmd
 产物：
 
 ```text
-target/RanGuns-1.15.1.jar
+target/RanGuns-1.16.0.jar
 ```
 
 首次构建需要访问 PaperMC Maven 仓库：

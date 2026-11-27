@@ -123,7 +123,7 @@ public final class ModernWarfarePlugin extends JavaPlugin {
 
     private void migrateConfig() {
         int version = getConfig().getInt("config-version", 0);
-        if (version >= 18) {
+        if (version >= 19) {
             return;
         }
 
@@ -158,6 +158,12 @@ public final class ModernWarfarePlugin extends JavaPlugin {
                 changed = true;
             }
         }
+
+        changed |= setDefault("pistol.armor-penetration-chance", 0.4D);
+        changed |= setDefault("smg.armor-penetration-chance", 0.4D);
+        changed |= setDefault("rifle.armor-penetration-chance", 0.5D);
+        changed |= setDefault("sniper.armor-penetration-chance", 0.8D);
+        changed |= setDefault("shotgun.armor-penetration-chance", 0.3D);
 
         changed |= setDefault("smg.magazine-size", 40);
         changed |= setDefault("smg.damage", 7.0D);
@@ -254,8 +260,8 @@ public final class ModernWarfarePlugin extends JavaPlugin {
             changed = true;
         }
 
-        getConfig().set("config-version", 18);
-        if (changed || version < 18) {
+        getConfig().set("config-version", 19);
+        if (changed || version < 19) {
             saveConfig();
         }
     }

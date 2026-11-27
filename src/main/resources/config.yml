@@ -4,7 +4,7 @@
 # ============================================================
 
 # 配置版本：用于升级旧配置，勿随意修改
-config-version: 18
+config-version: 19
 
 pistol:
   # 弹夹容量，同时也是枪械耐久上限（1 点耐久 = 1 发子弹）
@@ -13,6 +13,8 @@ pistol:
   damage: 6.0
   # 有效射程（格）
   range: 16.0
+  # 护甲穿透概率（0.0-1.0）：触发后无视护甲与保护附魔
+  armor-penetration-chance: 0.4
   # 两发之间的最小间隔（毫秒）
   fire-cooldown-ms: 250
   # 换弹所需时间（毫秒）
@@ -23,6 +25,8 @@ smg:
   magazine-size: 40
   damage: 7.0
   range: 16.0
+  # 护甲穿透概率（0.0-1.0）
+  armor-penetration-chance: 0.4
   # 射速：800 发/分钟（约 13.3 发/秒）；按住左键持续开火
   fire-rate-rpm: 800
   reload-time-ms: 2000
@@ -38,6 +42,8 @@ rifle:
   magazine-size: 30
   damage: 10.0
   range: 28.0
+  # 护甲穿透概率（0.0-1.0）
+  armor-penetration-chance: 0.5
   # 射速：600 发/分钟
   fire-rate-rpm: 600
   reload-time-ms: 2500
@@ -53,6 +59,8 @@ sniper:
   magazine-size: 5
   damage: 24.0
   range: 64.0
+  # 护甲穿透概率（0.0-1.0）
+  armor-penetration-chance: 0.8
   # 栓动射击间隔
   fire-cooldown-ms: 1200
   reload-time-ms: 3000
@@ -69,6 +77,8 @@ shotgun:
   magazine-size: 7
   damage: 4.0
   range: 10.0
+  # 护甲穿透概率（0.0-1.0），每颗弹丸独立判定
+  armor-penetration-chance: 0.3
   pellets: 8
   # 散布半径（方向向量偏移，约 0.12 ≈ 7°）
   spread: 0.12

@@ -53,6 +53,19 @@ public enum GunType {
         return this == SMG || this == RIFLE;
     }
 
+    /**
+     * 触发护甲穿透的概率。霰弹枪会对每颗弹丸分别判定。
+     */
+    public double armorPenetrationChance(Settings settings) {
+        return switch (this) {
+            case PISTOL -> settings.pistolArmorPenetrationChance();
+            case SMG -> settings.smgArmorPenetrationChance();
+            case RIFLE -> settings.rifleArmorPenetrationChance();
+            case SNIPER -> settings.sniperArmorPenetrationChance();
+            case SHOTGUN -> settings.shotgunArmorPenetrationChance();
+        };
+    }
+
     public int magazine(Settings settings) {
         return switch (this) {
             case PISTOL -> settings.magazineSize();

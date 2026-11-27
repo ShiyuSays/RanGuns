@@ -10,6 +10,8 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
@@ -588,7 +590,9 @@ public final class GunService {
                 applyingGunDamage.add(shooterId);
                 try {
                     target.setNoDamageTicks(0);
-                    target.damage(type.damage(settings), player);
+                    boolean penetrate = ThreadLocalRandom.current().nextDouble()
+                            < type.armorPenetrationChance(settings);
+                    applyGunDamage(target, player, type.damage(settings), penetrate);
                 } finally {
                     applyingGunDamage.remove(shooterId);
                 }
@@ -643,6 +647,38 @@ public final class GunService {
             }
         }
         return true;
+    }
+
+    /**
+     * 普通命中走正常伤害；触发穿透时用魔法伤害绕开护甲，并把保护附魔/
+     * 抗性减掉的部分补回，保证实际扣血等于枪械基础伤害。
+     */
+    private void applyGunDamage(LivingEntity target, Player player, double amount,
+                                boolean penetrate) {
+        if (!penetrate) {
+            target.damage(amount, player);
+            return;
+        }
+
+        double before = target.getHealth();
+        DamageSource source = DamageSource.builder(DamageType.MAGIC)
+                .withCausingEntity(player)
+                .withDirectEntity(player)
+                .build();
+        target.damage(amount, source);
+        if (target.isDead()) {
+            return;
+        }
+
+        double intended = Math.max(0.0D, before - amount);
+        double after = target.getHealth();
+        // 事件被其他插件取消时 after == before，不强行扣血。
+        if (after > intended && after < before) {
+            target.setHealth(intended);
+        }
+        if (target.getHealth() <= 0.0D && !target.isDead()) {
+            target.damage(0.1D, source);
+        }
     }
 
     private void drawTracer(World world, Location start, Location end) {
