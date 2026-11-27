@@ -123,7 +123,7 @@ public final class ModernWarfarePlugin extends JavaPlugin {
 
     private void migrateConfig() {
         int version = getConfig().getInt("config-version", 0);
-        if (version >= 20) {
+        if (version >= 21) {
             return;
         }
 
@@ -164,11 +164,11 @@ public final class ModernWarfarePlugin extends JavaPlugin {
         changed |= setDefault("rifle.armor-penetration-chance", 0.5D);
         changed |= setDefault("sniper.armor-penetration-chance", 0.8D);
         changed |= setDefault("shotgun.armor-penetration-chance", 0.3D);
-        changed |= setDefault("pistol.recoil", 0.0D);
-        changed |= setDefault("smg.recoil", 0.0D);
-        changed |= setDefault("rifle.recoil", 0.2D);
-        changed |= setDefault("sniper.recoil", 0.4D);
-        changed |= setDefault("shotgun.recoil", 0.6D);
+        changed |= setDefault("pistol.recoil", 0.04D);
+        changed |= setDefault("smg.recoil", 0.04D);
+        changed |= setDefault("rifle.recoil", 0.06D);
+        changed |= setDefault("sniper.recoil", 0.08D);
+        changed |= setDefault("shotgun.recoil", 0.1D);
 
         changed |= setDefault("smg.magazine-size", 40);
         changed |= setDefault("smg.damage", 7.0D);
@@ -265,8 +265,31 @@ public final class ModernWarfarePlugin extends JavaPlugin {
             changed = true;
         }
 
-        getConfig().set("config-version", 20);
-        if (changed || version < 20) {
+        if (version < 21) {
+            if (Math.abs(getConfig().getDouble("pistol.recoil", 0.04D) - 0.0D) < 1.0E-6D) {
+                getConfig().set("pistol.recoil", 0.04D);
+                changed = true;
+            }
+            if (Math.abs(getConfig().getDouble("smg.recoil", 0.04D) - 0.0D) < 1.0E-6D) {
+                getConfig().set("smg.recoil", 0.04D);
+                changed = true;
+            }
+            if (Math.abs(getConfig().getDouble("rifle.recoil", 0.06D) - 0.2D) < 1.0E-6D) {
+                getConfig().set("rifle.recoil", 0.06D);
+                changed = true;
+            }
+            if (Math.abs(getConfig().getDouble("sniper.recoil", 0.08D) - 0.4D) < 1.0E-6D) {
+                getConfig().set("sniper.recoil", 0.08D);
+                changed = true;
+            }
+            if (Math.abs(getConfig().getDouble("shotgun.recoil", 0.1D) - 0.6D) < 1.0E-6D) {
+                getConfig().set("shotgun.recoil", 0.1D);
+                changed = true;
+            }
+        }
+
+        getConfig().set("config-version", 21);
+        if (changed || version < 21) {
             saveConfig();
         }
     }
