@@ -10,8 +10,6 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
 import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
@@ -677,11 +675,9 @@ public final class GunService {
         }
 
         double before = target.getHealth();
-        DamageSource source = DamageSource.builder(DamageType.MAGIC)
-                .withCausingEntity(player)
-                .withDirectEntity(player)
-                .build();
-        target.damage(amount, source);
+        // 使用普通玩家伤害，保留正常的死亡消息、击退和击杀归属；
+        // 被护甲/保护附魔减掉的血量随后补回，保证完整伤害。
+        target.damage(amount, player);
         if (target.isDead()) {
             return;
         }
@@ -693,7 +689,7 @@ public final class GunService {
             target.setHealth(intended);
         }
         if (target.getHealth() <= 0.0D && !target.isDead()) {
-            target.damage(0.1D, source);
+            target.damage(0.1D, player);
         }
     }
 
