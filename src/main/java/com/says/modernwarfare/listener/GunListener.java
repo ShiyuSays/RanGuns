@@ -16,6 +16,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.player.PlayerAnimationEvent;
@@ -214,6 +215,17 @@ public final class GunListener implements Listener {
         if (event.getPlayer() instanceof Player player) {
             guns.stopAutoFire(player);
             guns.cancelReload(player);
+            plugin.scope().close(player);
+        }
+    }
+
+    /**
+     * 受击会中断望远镜使用；先主动关镜，避免 PlayerStopUsingItemEvent
+     * 把“受击中断”误判成“松开右键”而被动开火。
+     */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlayerDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player player && plugin.scope().isScoped(player)) {
             plugin.scope().close(player);
         }
     }
