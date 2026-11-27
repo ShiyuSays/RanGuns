@@ -546,6 +546,7 @@ public final class GunService {
             world.spawnParticle(Particle.FLAME, muzzle, 3, 0.05D, 0.05D, 0.05D, 0.01D);
             world.playSound(muzzle, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.2F, 0.85F);
             world.playSound(muzzle, Sound.ITEM_TRIDENT_THROW, 0.8F, 1.1F);
+            applyRecoil(player, type, settings);
             return;
         }
 
@@ -560,6 +561,21 @@ public final class GunService {
             world.playSound(start, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1.0F, 1.75F);
             world.playSound(start, Sound.ITEM_TRIDENT_THROW, 0.55F, 1.9F);
         }
+        applyRecoil(player, type, settings);
+    }
+
+    private void applyRecoil(Player player, GunType type, Settings settings) {
+        double recoil = type.recoil(settings);
+        if (recoil <= 0.0D) {
+            return;
+        }
+        Vector backward = player.getLocation().getDirection();
+        backward.setY(0.0D);
+        if (backward.lengthSquared() < 1.0E-6D) {
+            return;
+        }
+        backward.normalize().multiply(-recoil);
+        player.setVelocity(player.getVelocity().add(backward));
     }
 
     private void shootRay(Player player, GunType type, Location eye, Location start,

@@ -66,6 +66,19 @@ public enum GunType {
         };
     }
 
+    /**
+     * 每发向视角后方施加的推力。霰弹枪每次扣扳机只结算一次。
+     */
+    public double recoil(Settings settings) {
+        return switch (this) {
+            case PISTOL -> settings.pistolRecoil();
+            case SMG -> settings.smgRecoil();
+            case RIFLE -> settings.rifleRecoil();
+            case SNIPER -> settings.sniperRecoil();
+            case SHOTGUN -> settings.shotgunRecoil();
+        };
+    }
+
     public int magazine(Settings settings) {
         return switch (this) {
             case PISTOL -> settings.magazineSize();

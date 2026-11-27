@@ -12,30 +12,35 @@ public final class Settings {
     private final double damage;
     private final double range;
     private final double pistolArmorPenetrationChance;
+    private final double pistolRecoil;
     private final long fireCooldownMs;
     private final long reloadTimeMs;
     private final int smgMagazineSize;
     private final double smgDamage;
     private final double smgRange;
     private final double smgArmorPenetrationChance;
+    private final double smgRecoil;
     private final int smgFireRateRpm;
     private final long smgReloadTimeMs;
     private final int rifleMagazineSize;
     private final double rifleDamage;
     private final double rifleRange;
     private final double rifleArmorPenetrationChance;
+    private final double rifleRecoil;
     private final int rifleFireRateRpm;
     private final long rifleReloadTimeMs;
     private final int sniperMagazineSize;
     private final double sniperDamage;
     private final double sniperRange;
     private final double sniperArmorPenetrationChance;
+    private final double sniperRecoil;
     private final long sniperFireCooldownMs;
     private final long sniperReloadTimeMs;
     private final int shotgunMagazineSize;
     private final double shotgunDamage;
     private final double shotgunRange;
     private final double shotgunArmorPenetrationChance;
+    private final double shotgunRecoil;
     private final int shotgunPellets;
     private final double shotgunSpread;
     private final long shotgunFireCooldownMs;
@@ -76,30 +81,35 @@ public final class Settings {
         this.damage = clamp(config.getDouble("pistol.damage", 6.0D), 0.5D, 40.0D);
         this.range = clamp(config.getDouble("pistol.range", 16.0D), 4.0D, 128.0D);
         this.pistolArmorPenetrationChance = clamp(config.getDouble("pistol.armor-penetration-chance", 0.4D), 0.0D, 1.0D);
+        this.pistolRecoil = clamp(config.getDouble("pistol.recoil", 0.0D), 0.0D, 5.0D);
         this.fireCooldownMs = clamp(config.getLong("pistol.fire-cooldown-ms", 250L), 0L, 10_000L);
         this.reloadTimeMs = clamp(config.getLong("pistol.reload-time-ms", 1500L), 0L, 10_000L);
         this.smgMagazineSize = clamp(config.getInt("smg.magazine-size", 40), 1, 128);
         this.smgDamage = clamp(config.getDouble("smg.damage", 7.0D), 0.5D, 40.0D);
         this.smgRange = clamp(config.getDouble("smg.range", 16.0D), 4.0D, 128.0D);
         this.smgArmorPenetrationChance = clamp(config.getDouble("smg.armor-penetration-chance", 0.4D), 0.0D, 1.0D);
+        this.smgRecoil = clamp(config.getDouble("smg.recoil", 0.0D), 0.0D, 5.0D);
         this.smgFireRateRpm = clamp(config.getInt("smg.fire-rate-rpm", 800), 30, 6000);
         this.smgReloadTimeMs = clamp(config.getLong("smg.reload-time-ms", 2000L), 0L, 10_000L);
         this.rifleMagazineSize = clamp(config.getInt("rifle.magazine-size", 30), 1, 128);
         this.rifleDamage = clamp(config.getDouble("rifle.damage", 10.0D), 0.5D, 40.0D);
         this.rifleRange = clamp(config.getDouble("rifle.range", 28.0D), 4.0D, 128.0D);
         this.rifleArmorPenetrationChance = clamp(config.getDouble("rifle.armor-penetration-chance", 0.5D), 0.0D, 1.0D);
+        this.rifleRecoil = clamp(config.getDouble("rifle.recoil", 0.2D), 0.0D, 5.0D);
         this.rifleFireRateRpm = clamp(config.getInt("rifle.fire-rate-rpm", 600), 30, 6000);
         this.rifleReloadTimeMs = clamp(config.getLong("rifle.reload-time-ms", 2500L), 0L, 20_000L);
         this.sniperMagazineSize = clamp(config.getInt("sniper.magazine-size", 5), 1, 16);
         this.sniperDamage = clamp(config.getDouble("sniper.damage", 24.0D), 0.5D, 100.0D);
         this.sniperRange = clamp(config.getDouble("sniper.range", 64.0D), 8.0D, 256.0D);
         this.sniperArmorPenetrationChance = clamp(config.getDouble("sniper.armor-penetration-chance", 0.8D), 0.0D, 1.0D);
+        this.sniperRecoil = clamp(config.getDouble("sniper.recoil", 0.4D), 0.0D, 5.0D);
         this.sniperFireCooldownMs = clamp(config.getLong("sniper.fire-cooldown-ms", 1200L), 0L, 20_000L);
         this.sniperReloadTimeMs = clamp(config.getLong("sniper.reload-time-ms", 3000L), 0L, 20_000L);
         this.shotgunMagazineSize = clamp(config.getInt("shotgun.magazine-size", 7), 1, 32);
         this.shotgunDamage = clamp(config.getDouble("shotgun.damage", 4.0D), 0.5D, 40.0D);
         this.shotgunRange = clamp(config.getDouble("shotgun.range", 10.0D), 2.0D, 128.0D);
         this.shotgunArmorPenetrationChance = clamp(config.getDouble("shotgun.armor-penetration-chance", 0.3D), 0.0D, 1.0D);
+        this.shotgunRecoil = clamp(config.getDouble("shotgun.recoil", 0.6D), 0.0D, 5.0D);
         this.shotgunPellets = clamp(config.getInt("shotgun.pellets", 8), 1, 32);
         this.shotgunSpread = clamp(config.getDouble("shotgun.spread", 0.12D), 0.0D, 1.0D);
         this.shotgunFireCooldownMs = clamp(config.getLong("shotgun.fire-cooldown-ms", 1000L), 0L, 20_000L);
@@ -167,6 +177,10 @@ public final class Settings {
         return pistolArmorPenetrationChance;
     }
 
+    public double pistolRecoil() {
+        return pistolRecoil;
+    }
+
     public double range() {
         return range;
     }
@@ -189,6 +203,10 @@ public final class Settings {
 
     public double smgArmorPenetrationChance() {
         return smgArmorPenetrationChance;
+    }
+
+    public double smgRecoil() {
+        return smgRecoil;
     }
 
     public double smgRange() {
@@ -215,6 +233,10 @@ public final class Settings {
         return rifleArmorPenetrationChance;
     }
 
+    public double rifleRecoil() {
+        return rifleRecoil;
+    }
+
     public double rifleRange() {
         return rifleRange;
     }
@@ -239,6 +261,10 @@ public final class Settings {
         return sniperArmorPenetrationChance;
     }
 
+    public double sniperRecoil() {
+        return sniperRecoil;
+    }
+
     public double sniperRange() {
         return sniperRange;
     }
@@ -261,6 +287,10 @@ public final class Settings {
 
     public double shotgunArmorPenetrationChance() {
         return shotgunArmorPenetrationChance;
+    }
+
+    public double shotgunRecoil() {
+        return shotgunRecoil;
     }
 
     public double shotgunRange() {
