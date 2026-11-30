@@ -1,6 +1,6 @@
 package com.says.ranguns;
 
-import com.says.ranguns.command.MwCommand;
+import com.says.ranguns.command.RanCommand;
 import com.says.ranguns.config.Settings;
 import com.says.ranguns.item.ItemFactory;
 import com.says.ranguns.listener.GunListener;
@@ -51,10 +51,10 @@ public final class RanGunsPlugin extends JavaPlugin {
         Bukkit.getPluginManager().registerEvents(gunListener, this);
         Bukkit.getPluginManager().registerEvents(stationListener, this);
 
-        MwCommand command = new MwCommand(this);
-        if (getCommand("mw") != null) {
-            getCommand("mw").setExecutor(command);
-            getCommand("mw").setTabCompleter(command);
+        RanCommand command = new RanCommand(this);
+        if (getCommand("ran") != null) {
+            getCommand("ran").setExecutor(command);
+            getCommand("ran").setTabCompleter(command);
         }
 
         stationService.restoreAll();

@@ -6,7 +6,7 @@
 
     <groupId>com.says</groupId>
     <artifactId>RanGuns</artifactId>
-    <version>1.18.3</version>
+    <version>1.18.4</version>
     <packaging>jar</packaging>
 
     <name>Ran的枪械</name>

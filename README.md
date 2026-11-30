@@ -8,7 +8,7 @@
 - 插件入口名：`RanGuns`（游戏内显示为「Ran的枪械」）
 - 工作台：**原版功能正常**；只有顶面放着橡木压力板的工作台才是枪械合成台
 - 合成结果：**点击合成后自动放进背包**，不再悬浮等待拾取
-- 当前版本：`1.18.3`
+- 当前版本：`1.18.4`
 
 ---
 
@@ -228,7 +228,7 @@
 ## 安装
 
 1. 服务端使用 **Paper / Folia 1.21.11+**，Java 21+。
-2. 把 `RanGuns-1.18.3.jar` 放进 `plugins/`。
+2. 把 `RanGuns-1.18.4.jar` 放进 `plugins/`。
 3. 启动服务器，生成 `plugins/RanGuns/config.yml`。
 4. 无前置插件。
 
@@ -240,20 +240,20 @@ Folia 会在 `plugin.yml` 中识别 `folia-supported: true`，插件内部不使
 
 ## 命令与权限
 
-主命令：`/mw`，别名 `/ran`、`/ranguns`、`/modernwarfare`、`/warfare`
+主命令：`/ran`（不再提供其他别名）
 
 | 命令 | 说明 |
 | --- | --- |
-| `/mw help` | 帮助 |
-| `/mw info` | 平台、版本、五把枪的弹夹/伤害/射程/换弹、合成台数量与配方 |
-| `/mw reload` | 重载配置并重建悬浮字 |
-| `/mw give <gun\|smg\|rifle\|sniper\|shotgun\|ammo> [数量]` | 给自己测试物品：`gun` = 手枪，`smg` = 冲锋枪，`rifle` = 步枪，`sniper` = 狙击枪，`shotgun` = 霰弹枪 |
-| `/mw give <玩家> <gun\|smg\|rifle\|sniper\|shotgun\|ammo> [数量]` | 给指定玩家 |
+| `/ran help` | 帮助 |
+| `/ran info` | 平台、版本、五把枪的弹夹/伤害/射程/换弹、合成台数量与配方 |
+| `/ran reload` | 重载配置并重建悬浮字 |
+| `/ran give <gun\|smg\|rifle\|sniper\|shotgun\|ammo> [数量]` | 给自己测试物品：`gun` = 手枪，`smg` = 冲锋枪，`rifle` = 步枪，`sniper` = 狙击枪，`shotgun` = 霰弹枪 |
+| `/ran give <玩家> <gun\|smg\|rifle\|sniper\|shotgun\|ammo> [数量]` | 给指定玩家 |
 
 | 权限 | 默认 | 说明 |
 | --- | --- | --- |
-| `modernwarfare.admin` | OP | 使用 `/mw` |
-| `modernwarfare.give` | OP | 使用 `/mw give` |
+| `modernwarfare.admin` | OP | 使用 `/ran` |
+| `modernwarfare.give` | OP | 使用 `/ran give` |
 
 ---
 
@@ -394,7 +394,7 @@ messages:
 | `station.protect` | `true` | 保护合成台不被爆炸、活塞、火焰破坏 |
 | `messages.prefix` | 见上 | 聊天前缀 |
 
-修改后执行 `/mw reload`。
+修改后执行 `/ran reload`。
 
 旧配置会自动升级到 `config-version: 21`：
 
@@ -462,7 +462,7 @@ build.cmd
 产物：
 
 ```text
-target/RanGuns-1.18.3.jar
+target/RanGuns-1.18.4.jar
 ```
 
 首次构建需要访问 PaperMC Maven 仓库：

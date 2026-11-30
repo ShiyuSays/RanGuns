@@ -7,16 +7,15 @@ description: Ran的枪械插件 - 手枪/冲锋枪/步枪/狙击枪/霰弹枪/�
 authors: [says]
 
 commands:
-  mw:
-    description: Ran的枪械插件主命令
-    usage: /mw help
-    aliases: [ran, ranguns, modernwarfare, warfare]
+  ran:
+    description: Ran的枪械主命令
+    usage: /ran help
     permission: modernwarfare.admin
 
 permissions:
   modernwarfare.admin:
-    description: 使用 /mw 管理命令
+    description: 使用 /ran 管理命令
     default: op
   modernwarfare.give:
-    description: 使用 /mw give 获取枪械与子弹
+    description: 使用 /ran give 获取枪械与子弹
     default: op

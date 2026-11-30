@@ -16,13 +16,13 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * /mw 命令。give 方便管理员测试，普通玩家玩法不需要命令。
+ * /ran 命令。give 方便管理员测试，普通玩家玩法不需要命令。
  */
-public final class MwCommand implements CommandExecutor, TabCompleter {
+public final class RanCommand implements CommandExecutor, TabCompleter {
 
     private final RanGunsPlugin plugin;
 
-    public MwCommand(RanGunsPlugin plugin) {
+    public RanCommand(RanGunsPlugin plugin) {
         this.plugin = plugin;
     }
 
@@ -138,8 +138,8 @@ public final class MwCommand implements CommandExecutor, TabCompleter {
             }
         }
         if (args.length <= index) {
-            sender.sendMessage("§e用法: §f/mw give <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
-            sender.sendMessage("§e或: §f/mw give <玩家> <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
+            sender.sendMessage("§e用法: §f/ran give <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
+            sender.sendMessage("§e或: §f/ran give <玩家> <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
             return true;
         }
 
@@ -154,7 +154,7 @@ public final class MwCommand implements CommandExecutor, TabCompleter {
         }
 
         if (target == null) {
-            sender.sendMessage("§c控制台请指定在线玩家: /mw give <玩家> <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
+            sender.sendMessage("§c控制台请指定在线玩家: /ran give <玩家> <gun|smg|rifle|sniper|shotgun|ammo> [数量]");
             return true;
         }
         if (!kind.equals("gun") && !kind.equals("smg") && !kind.equals("rifle") && !kind.equals("sniper")
