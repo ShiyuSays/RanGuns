@@ -4,10 +4,11 @@
 
 - 服务端：**Paper / Folia 1.21.11+**
 - Java：**21+**
+- Java 包名：`com.says.ranguns`
 - 插件入口名：`RanGuns`（游戏内显示为「Ran的枪械」）
 - 工作台：**原版功能正常**；只有顶面放着橡木压力板的工作台才是枪械合成台
 - 合成结果：**点击合成后自动放进背包**，不再悬浮等待拾取
-- 当前版本：`1.18.2`
+- 当前版本：`1.18.3`
 
 ---
 
@@ -227,8 +228,8 @@
 ## 安装
 
 1. 服务端使用 **Paper / Folia 1.21.11+**，Java 21+。
-2. 把 `RanGuns-1.18.2.jar` 放进 `plugins/`。
-3. 启动服务器，生成 `plugins/ModernWarfare/config.yml`。
+2. 把 `RanGuns-1.18.3.jar` 放进 `plugins/`。
+3. 启动服务器，生成 `plugins/RanGuns/config.yml`。
 4. 无前置插件。
 
 旧版升级：先删除旧的 `ModernWarfare-*.jar`，只保留 `RanGuns-*.jar`。首次启动会自动把 `plugins/ModernWarfare/` 复制到 `plugins/RanGuns/`，保留配置和合成台数据。
@@ -258,7 +259,7 @@ Folia 会在 `plugin.yml` 中识别 `folia-supported: true`，插件内部不使
 
 ## 配置
 
-`plugins/ModernWarfare/config.yml`：
+`plugins/RanGuns/config.yml`：
 
 ```yaml
 config-version: 21
@@ -415,7 +416,7 @@ messages:
 
 ## 数据与持久化
 
-- `plugins/ModernWarfare/stations.yml`
+- `plugins/RanGuns/stations.yml`
   - 合成台坐标；
   - 当前选择的配方（手枪 / 冲锋枪 / 步枪 / 狙击枪 / 霰弹枪 / 子弹）；
   - 已提交的材料：铁锭、荧石粉、红石、铜锭、火药、橡木木板、青金石、望远镜、金锭、钻石、橡木原木、烈焰棒、金块、铁块。
@@ -461,7 +462,7 @@ build.cmd
 产物：
 
 ```text
-target/RanGuns-1.18.2.jar
+target/RanGuns-1.18.3.jar
 ```
 
 首次构建需要访问 PaperMC Maven 仓库：

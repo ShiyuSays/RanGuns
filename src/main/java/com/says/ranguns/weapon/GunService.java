@@ -1,9 +1,9 @@
-package com.says.modernwarfare.weapon;
+package com.says.ranguns.weapon;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.item.ItemFactory;
-import com.says.modernwarfare.util.Scheduler;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.item.ItemFactory;
+import com.says.ranguns.util.Scheduler;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.GameMode;
@@ -33,7 +33,7 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public final class GunService {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final Map<UUID, Long> lastFire = new ConcurrentHashMap<>();
     private final Map<UUID, GunType> reloading = new ConcurrentHashMap<>();
     private final java.util.Set<UUID> applyingGunDamage = ConcurrentHashMap.newKeySet();
@@ -45,7 +45,7 @@ public final class GunService {
     private final Map<UUID, ShotgunReloadState> shotgunReloads = new ConcurrentHashMap<>();
     private final SmgFireController smgController;
 
-    public GunService(ModernWarfarePlugin plugin) {
+    public GunService(RanGunsPlugin plugin) {
         this.plugin = plugin;
         this.smgController = new SmgFireController(plugin, this::fireAutoShot);
     }

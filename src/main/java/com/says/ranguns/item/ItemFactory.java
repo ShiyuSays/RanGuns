@@ -1,9 +1,9 @@
-package com.says.modernwarfare.item;
+package com.says.ranguns.item;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.util.Text;
-import com.says.modernwarfare.weapon.GunType;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.util.Text;
+import com.says.ranguns.weapon.GunType;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -28,13 +28,13 @@ public final class ItemFactory {
 
     public static final String TYPE_BULLET = "bullet";
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final NamespacedKey itemTypeKey;
     private final NamespacedKey ammoKey;
     private final NamespacedKey stationIdKey;
     private final NamespacedKey displayKindKey;
 
-    public ItemFactory(ModernWarfarePlugin plugin) {
+    public ItemFactory(RanGunsPlugin plugin) {
         this.plugin = plugin;
         this.itemTypeKey = new NamespacedKey(plugin, "item_type");
         this.ammoKey = new NamespacedKey(plugin, "ammo");

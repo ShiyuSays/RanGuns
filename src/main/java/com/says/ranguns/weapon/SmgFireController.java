@@ -1,8 +1,8 @@
-package com.says.modernwarfare.weapon;
+package com.says.ranguns.weapon;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.item.ItemFactory;
-import com.says.modernwarfare.util.Scheduler;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.item.ItemFactory;
+import com.says.ranguns.util.Scheduler;
 import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -30,11 +30,11 @@ public final class SmgFireController {
     private static final long ACTIVATION_DELAY_MS = 100L;
     private static final long HEARTBEAT_TIMEOUT_MS = 500L;
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final Predicate<Player> singleShot;
     private final Map<UUID, State> states = new ConcurrentHashMap<>();
 
-    public SmgFireController(ModernWarfarePlugin plugin, Predicate<Player> singleShot) {
+    public SmgFireController(RanGunsPlugin plugin, Predicate<Player> singleShot) {
         this.plugin = plugin;
         this.singleShot = singleShot;
     }

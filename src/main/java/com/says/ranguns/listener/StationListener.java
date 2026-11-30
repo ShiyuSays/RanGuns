@@ -1,11 +1,11 @@
-package com.says.modernwarfare.listener;
+package com.says.ranguns.listener;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.station.Station;
-import com.says.modernwarfare.station.StationGui;
-import com.says.modernwarfare.station.StationHolder;
-import com.says.modernwarfare.station.StationRecipe;
-import com.says.modernwarfare.station.StationService;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.station.Station;
+import com.says.ranguns.station.StationGui;
+import com.says.ranguns.station.StationHolder;
+import com.says.ranguns.station.StationRecipe;
+import com.says.ranguns.station.StationService;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -43,10 +43,10 @@ import java.util.Iterator;
  */
 public final class StationListener implements Listener {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final StationService stations;
 
-    public StationListener(ModernWarfarePlugin plugin, StationService stations) {
+    public StationListener(RanGunsPlugin plugin, StationService stations) {
         this.plugin = plugin;
         this.stations = stations;
     }

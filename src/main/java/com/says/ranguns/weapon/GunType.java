@@ -1,6 +1,6 @@
-package com.says.modernwarfare.weapon;
+package com.says.ranguns.weapon;
 
-import com.says.modernwarfare.config.Settings;
+import com.says.ranguns.config.Settings;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
 

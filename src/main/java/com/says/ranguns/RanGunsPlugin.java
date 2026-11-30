@@ -1,16 +1,16 @@
-package com.says.modernwarfare;
+package com.says.ranguns;
 
-import com.says.modernwarfare.command.MwCommand;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.item.ItemFactory;
-import com.says.modernwarfare.listener.GunListener;
-import com.says.modernwarfare.listener.StationListener;
-import com.says.modernwarfare.station.StationService;
-import com.says.modernwarfare.station.StationStore;
-import com.says.modernwarfare.station.StationVisuals;
-import com.says.modernwarfare.util.Scheduler;
-import com.says.modernwarfare.weapon.GunService;
-import com.says.modernwarfare.weapon.SniperScopeService;
+import com.says.ranguns.command.MwCommand;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.item.ItemFactory;
+import com.says.ranguns.listener.GunListener;
+import com.says.ranguns.listener.StationListener;
+import com.says.ranguns.station.StationService;
+import com.says.ranguns.station.StationStore;
+import com.says.ranguns.station.StationVisuals;
+import com.says.ranguns.util.Scheduler;
+import com.says.ranguns.weapon.GunService;
+import com.says.ranguns.weapon.SniperScopeService;
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -22,7 +22,7 @@ import java.nio.file.StandardCopyOption;
 /**
  * Ran的枪械插件主类。
  */
-public final class ModernWarfarePlugin extends JavaPlugin {
+public final class RanGunsPlugin extends JavaPlugin {
 
     private volatile Settings settings;
     private ItemFactory items;

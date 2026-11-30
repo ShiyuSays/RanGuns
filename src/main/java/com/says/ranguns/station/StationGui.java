@@ -1,9 +1,9 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.item.ItemFactory;
-import com.says.modernwarfare.util.Text;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.item.ItemFactory;
+import com.says.ranguns.util.Text;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -38,7 +38,7 @@ public final class StationGui {
     private StationGui() {
     }
 
-    public static Inventory create(ModernWarfarePlugin plugin, StationSnapshot snapshot) {
+    public static Inventory create(RanGunsPlugin plugin, StationSnapshot snapshot) {
         StationHolder holder = new StationHolder(snapshot.stationId());
         Inventory inventory = Bukkit.createInventory(holder, SIZE, Component.text("枪械合成台"));
         holder.inventory(inventory);
@@ -46,7 +46,7 @@ public final class StationGui {
         return inventory;
     }
 
-    public static void fill(Inventory inventory, ModernWarfarePlugin plugin, StationSnapshot snapshot) {
+    public static void fill(Inventory inventory, RanGunsPlugin plugin, StationSnapshot snapshot) {
         ItemFactory items = plugin.items();
         Settings settings = plugin.settings();
         inventory.clear();
@@ -141,7 +141,7 @@ public final class StationGui {
         ));
     }
 
-    public static void refresh(Inventory inventory, ModernWarfarePlugin plugin, StationSnapshot snapshot) {
+    public static void refresh(Inventory inventory, RanGunsPlugin plugin, StationSnapshot snapshot) {
         if (inventory == null) {
             return;
         }

@@ -1,6 +1,6 @@
 name: RanGuns
 version: '${project.version}'
-main: com.says.modernwarfare.ModernWarfarePlugin
+main: com.says.ranguns.RanGunsPlugin
 api-version: '1.21'
 folia-supported: true
 description: Ran的枪械插件 - 手枪/冲锋枪/步枪/狙击枪/霰弹枪/子弹合成台、悬浮字与自动拾取

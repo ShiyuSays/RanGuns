@@ -65,7 +65,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "Maven build failed with exit code $LASTEXITCODE"
 }
 
-$jar = Join-Path $root 'target\RanGuns-1.18.2.jar'
+$jar = Join-Path $root 'target\RanGuns-1.18.3.jar'
 if (-not (Test-Path $jar)) {
     throw "Build finished but artifact is missing: $jar"
 }

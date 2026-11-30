@@ -1,8 +1,8 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.util.Scheduler;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.util.Scheduler;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -28,11 +28,11 @@ import java.util.Map;
  */
 public final class StationService {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final StationStore store;
     private final StationVisuals visuals;
 
-    public StationService(ModernWarfarePlugin plugin, StationStore store, StationVisuals visuals) {
+    public StationService(RanGunsPlugin plugin, StationStore store, StationVisuals visuals) {
         this.plugin = plugin;
         this.store = store;
         this.visuals = visuals;

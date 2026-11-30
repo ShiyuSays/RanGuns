@@ -1,4 +1,4 @@
-package com.says.modernwarfare.util;
+package com.says.ranguns.util;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;

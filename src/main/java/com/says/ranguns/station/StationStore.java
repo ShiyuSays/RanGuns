@@ -1,7 +1,7 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.util.Scheduler;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.util.Scheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -30,7 +30,7 @@ import java.util.logging.Level;
  */
 public final class StationStore {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final File file;
     private final Map<String, Station> stations = new ConcurrentHashMap<>();
 
@@ -40,7 +40,7 @@ public final class StationStore {
     private boolean writerRunning;
     private volatile boolean closed;
 
-    public StationStore(ModernWarfarePlugin plugin) {
+    public StationStore(RanGunsPlugin plugin) {
         this.plugin = plugin;
         this.file = new File(plugin.getDataFolder(), "stations.yml");
     }

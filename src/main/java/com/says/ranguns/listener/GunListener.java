@@ -1,8 +1,8 @@
-package com.says.modernwarfare.listener;
+package com.says.ranguns.listener;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.item.ItemFactory;
-import com.says.modernwarfare.weapon.GunService;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.item.ItemFactory;
+import com.says.ranguns.weapon.GunService;
 import io.papermc.paper.event.player.PlayerArmSwingEvent;
 import io.papermc.paper.event.player.PlayerStopUsingItemEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
@@ -36,10 +36,10 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class GunListener implements Listener {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final GunService guns;
 
-    public GunListener(ModernWarfarePlugin plugin, GunService guns) {
+    public GunListener(RanGunsPlugin plugin, GunService guns) {
         this.plugin = plugin;
         this.guns = guns;
     }
@@ -104,7 +104,7 @@ public final class GunListener implements Listener {
             }
         }
 
-        boolean sniper = items.gunType(item) == com.says.modernwarfare.weapon.GunType.SNIPER;
+        boolean sniper = items.gunType(item) == com.says.ranguns.weapon.GunType.SNIPER;
         if (sniper) {
             if (action == Action.RIGHT_CLICK_AIR || action == Action.RIGHT_CLICK_BLOCK) {
                 event.setCancelled(true);

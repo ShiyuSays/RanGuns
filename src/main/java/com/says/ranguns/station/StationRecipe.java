@@ -1,6 +1,6 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
-import com.says.modernwarfare.config.Settings;
+import com.says.ranguns.config.Settings;
 import org.bukkit.Material;
 
 import java.util.List;

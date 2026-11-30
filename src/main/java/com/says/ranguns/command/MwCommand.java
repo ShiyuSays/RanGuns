@@ -1,7 +1,7 @@
-package com.says.modernwarfare.command;
+package com.says.ranguns.command;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.util.Scheduler;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.util.Scheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -20,9 +20,9 @@ import java.util.Map;
  */
 public final class MwCommand implements CommandExecutor, TabCompleter {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
 
-    public MwCommand(ModernWarfarePlugin plugin) {
+    public MwCommand(RanGunsPlugin plugin) {
         this.plugin = plugin;
     }
 

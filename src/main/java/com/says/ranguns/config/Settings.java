@@ -1,4 +1,4 @@
-package com.says.modernwarfare.config;
+package com.says.ranguns.config;
 
 import org.bukkit.configuration.file.FileConfiguration;
 

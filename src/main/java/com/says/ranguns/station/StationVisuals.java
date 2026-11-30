@@ -1,8 +1,8 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.config.Settings;
-import com.says.modernwarfare.util.Text;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.config.Settings;
+import com.says.ranguns.util.Text;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -32,10 +32,10 @@ public final class StationVisuals {
     private static final double TITLE_Y = 3.47D;
     private static final double LINE_STEP = 0.22D;
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final Map<String, Visual> visuals = new ConcurrentHashMap<>();
 
-    public StationVisuals(ModernWarfarePlugin plugin) {
+    public StationVisuals(RanGunsPlugin plugin) {
         this.plugin = plugin;
     }
 

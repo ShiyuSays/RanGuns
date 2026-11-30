@@ -1,4 +1,4 @@
-package com.says.modernwarfare.station;
+package com.says.ranguns.station;
 
 import org.bukkit.Material;
 

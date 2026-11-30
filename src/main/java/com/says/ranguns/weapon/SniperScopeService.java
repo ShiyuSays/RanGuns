@@ -1,7 +1,7 @@
-package com.says.modernwarfare.weapon;
+package com.says.ranguns.weapon;
 
-import com.says.modernwarfare.ModernWarfarePlugin;
-import com.says.modernwarfare.item.ItemFactory;
+import com.says.ranguns.RanGunsPlugin;
+import com.says.ranguns.item.ItemFactory;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -22,10 +22,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class SniperScopeService {
 
-    private final ModernWarfarePlugin plugin;
+    private final RanGunsPlugin plugin;
     private final Map<UUID, ScopeState> scoped = new ConcurrentHashMap<>();
 
-    public SniperScopeService(ModernWarfarePlugin plugin) {
+    public SniperScopeService(RanGunsPlugin plugin) {
         this.plugin = plugin;
     }
 

@@ -1,4 +1,4 @@
-package com.says.modernwarfare.util;
+package com.says.ranguns.util;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
